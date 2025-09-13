@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedLab Doctor - মেডিসিন স্টক ম্যানেজমেন্ট</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #1976d2;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: #1976d2;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        
+        h3 {
+            color: #333;
+            margin: 15px 0;
+            font-size: 20px;
+        }
+        
+        .hospital-info {
+            background-color: #e3f2fd;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .hospital-code {
+            background-color: #1976d2;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, select:focus {
+            border-color: #1976d2;
+            outline: none;
+        }
+        
+        button {
+            background-color: #1976d2;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #1565c0;
+        }
+        
+        .btn-secondary {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .btn-danger {
+            background-color: #f44336;
+        }
+        
+        .btn-danger:hover {
+            background-color: #d32f2f;
+        }
+        
+        .btn-success {
+            background-color: #4caf50;
+        }
+        
+        .btn-success:hover {
+            background-color: #388e3c;
+        }
+        
+        .search-container {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        
+        #search {
+            flex: 1;
+            border-radius: 8px 0 0 8px;
+        }
+        
+        #search-btn {
+            width: auto;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .medicine-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .medicine-table th {
+            background-color: #1976d2;
+            color: white;
+            text-align: left;
+            padding: 16px;
+            font-weight: 500;
+        }
+        
+        .medicine-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .medicine-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .medicine-table tr:hover {
+            background-color: #f5f9ff;
+        }
+        
+        .status-box {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+        }
+        
+        .available {
+            background-color: #1976d2;
+        }
+        
+        .not-available {
+            background-color: #f44336;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .action-btn {
+            width: auto;
+            padding: 8px 12px;
+            font-size: 14px;
+        }
+        
+        .view {
+            display: none;
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        .admin-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .checkbox-group input {
+            width: auto;
+        }
+        
+        .notification {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .success {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #c8e6c9;
+        }
+        
+        .error {
+            background-color: #ffebee;
+            color: #d32f2f;
+            border: 1px solid #ffcdd2;
+        }
+        
+        .login-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .login-actions button {
+            flex: 1;
+        }
+        
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .slider {
+            background-color: #4caf50;
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+        
+        .user-permission {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .admin-actions {
+                flex-direction: column;
+            }
+            
+            .login-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="card">
+            <h1><i class="fas fa-pills"></i> MedLab Doctor</h1>
+            <p>মেডিসিন স্টক ম্যানেজমেন্ট সিস্টেম</p>
+        </header>
+
+        <!-- লগইন ভিউ -->
+        <div id="login-view" class="view active card">
+            <h2>লগইন করুন</h2>
+            <div class="form-group">
+                <label for="name">নাম</label>
+                <input type="text" id="name" placeholder="আপনার নাম লিখুন">
+            </div>
+            <div class="form-group">
+                <label for="phone">ফোন নম্বর</label>
+                <input type="tel" id="phone" placeholder="আপনার ফোন নম্বর লিখুন">
+            </div>
+            <div class="form-group">
+                <label for="hospital-code-login">হাসপাতাল কোড</label>
+                <select id="hospital-code-login">
+                    <option value="">হাসপাতাল কোড নির্বাচন করুন</option>
+                    <option value="123">123</option>
+                    <option value="234">234</option>
+                    <option value="345">345</option>
+                    <option value="456">456</option>
+                    <option value="567">567</option>
+                    <option value="678">678</option>
+                    <option value="789">789</option>
+                </select>
+            </div>
+            <div class="login-actions">
+                <button id="login-btn">লগইন</button>
+                <button id="login-cancel-btn" class="btn-secondary">ক্যান্সেল</button>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <p>অ্যাডমিন প্যানেলে অ্যাক্সেস প্রয়োজন? <a href="#" id="admin-login-link">অ্যাডমিন লগইন</a></p>
+            </div>
+        </div>
+
+        <!-- অ্যাডমিন লগইন ভিউ -->
+        <div id="admin-login-view" class="view card">
+            <h2>অ্যাডমিন লগইন</h2>
+            <div class="form-group">
+                <label for="admin-hospital-code">হাসপাতাল কোড</label>
+                <select id="admin-hospital-code">
+                    <option value="">হাসপাতাল কোড নির্বাচন করুন</option>
+                    <option value="123">123</option>
+                    <option value="234">234</option>
+                    <option value="345">345</option>
+                    <option value="456">456</option>
+                    <option value="567">567</option>
+                    <option value="678">678</option>
+                    <option value="789">789</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="admin-password">অ্যাডমিন পাসওয়ার্ড</label>
+                <input type="password" id="admin-password" placeholder="অ্যাডমিন পাসওয়ার্ড লিখুন">
+            </div>
+            <div class="login-actions">
+                <button id="admin-login-btn">লগইন</button>
+                <button id="admin-cancel-btn" class="btn-secondary">ক্যান্সেল</button>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <p>ব্যবহারকারী লগইন করুন? <a href="#" id="user-login-link">ব্যবহারকারী লগইন</a></p>
+            </div>
+        </div>
+
+        <!-- ব্যবহারকারীর ড্যাশবোর্ড ভিউ -->
+        <div id="user-dashboard-view" class="view">
+            <div class="card">
+                <div class="hospital-info">
+                    <h2 id="hospital-name">হাসপাতাল: <span id="current-hospital">123</span></h2>
+                    <div class="hospital-code">কোড: <span id="hospital-code-display">123</span></div>
+                </div>
+                
+                <div class="search-container">
+                    <input type="text" id="search" placeholder="ওষুধের নাম, কম্পোজিশন বা স্ট্রেনথ দিয়ে খুঁজুন...">
+                    <button id="search-btn"><i class="fas fa-search"></i> খুঁজুন</button>
+                </div>
+                
+                <button id="logout-btn" class="btn-secondary"><i class="fas fa-sign-out-alt"></i> লগআউট</button>
+            </div>
+            
+            <div class="card">
+                <h3>ওষুধের তালিকা</h3>
+                <table class="medicine-table">
+                    <thead>
+                        <tr>
+                            <th>ওষুধের নাম</th>
+                            <th>কম্পোজিশন</th>
+                            <th>স্ট্রেনথ</th>
+                            <th>স্টক অবস্থা</th>
+                        </tr>
+                    </thead>
+                    <tbody id="medicine-list">
+                        <!-- ডায়নামিকভাবে ওষুধের তালিকা যোগ হবে -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- অ্যাডমিন প্যানেল ভিউ -->
+        <div id="admin-panel-view" class="view">
+            <div class="card">
+                <div class="hospital-info">
+                    <h2 id="admin-hospital-name">অ্যাডমিন প্যানেল - হাসপাতাল: <span id="admin-current-hospital">123</span></h2>
+                    <div class="hospital-code">কোড: <span id="admin-hospital-code-display">123</span></div>
+                </div>
+                
+                <div class="admin-actions">
+                    <button id="add-medicine-btn" class="btn-success"><i class="fas fa-plus"></i> নতুন ওষুধ যোগ করুন</button>
+                    <button id="admin-logout-btn" class="btn-secondary"><i class="fas fa-sign-out-alt"></i> লগআউট</button>
+                </div>
+            </div>
+            
+            <!-- ইউজার পারমিশন কন্ট্রোল -->
+            <div class="card">
+                <h3>ইউজার পারমিশন কন্ট্রোল</h3>
+                <div class="user-permission">
+                    <div class="toggle-container">
+                        <label>ইউজার অ্যাক্সেস:</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="user-access-toggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                        <span id="access-status">অন</span>
+                    </div>
+                    <p id="access-message">ইউজাররা সিস্টেম অ্যাক্সেস করতে পারবে</p>
+                </div>
+            </div>
+            
+            <!-- নতুন ওষুধ যোগ করার ফর্ম -->
+            <div class="card" id="add-medicine-form" style="display: none;">
+                <h3>নতুন ওষুধ যোগ করুন</h3>
+                <div class="form-group">
+                    <label for="medicine-name">ওষুধের নাম</label>
+                    <input type="text" id="medicine-name" placeholder="ওষুধের নাম লিখুন">
+                </div>
+                <div class="form-group">
+                    <label for="medicine-composition">কম্পোজিশন</label>
+                    <input type="text" id="medicine-composition" placeholder="ওষুধের কম্পোজিশন লিখুন">
+                </div>
+                <div class="form-group">
+                    <label for="medicine-strength">স্ট্রেনথ</label>
+                    <input type="text" id="medicine-strength" placeholder="ওষুধের স্ট্রেনথ লিখুন">
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="medicine-status">
+                    <label for="medicine-status">ওষুধ স্টকে নেই</label>
+                </div>
+                <div class="admin-actions">
+                    <button id="save-medicine-btn" class="btn-success">সংরক্ষণ করুন</button>
+                    <button id="cancel-medicine-btn" class="btn-secondary">বাতিল করুন</button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>ওষুধের তালিকা পরিচালনা করুন</h3>
+                <table class="medicine-table">
+                    <thead>
+                        <tr>
+                            <th>ওষুধের নাম</th>
+                            <th>কম্পোজিশন</th>
+                            <th>স্ট্রেনথ</th>
+                            <th>স্টক অবস্থা</th>
+                            <th>ক্রিয়া</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-medicine-list">
+                        <!-- ডায়নামিকভাবে ওষুধের তালিকা যোগ হবে -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ডেমো ডেটা - প্রতিটি হাসপাতালের জন্য আলাদা ডেটা
+        const hospitalData = {
+            '123': {
+                name: 'ঢাকা মেডিকেল কলেজ হাসপাতাল',
+                medicines: [
+                    { id: 1, name: 'Napa', composition: 'Paracetamol', strength: '500mg', available: true },
+                    { id: 2, name: 'Ace', composition: 'Aceclofenac', strength: '100mg', available: false },
+                    { id: 3, name: 'Maxpro', composition: 'Esomeprazole', strength: '20mg', available: true }
+                ],
+                userAccess: true
+            },
+            '234': {
+                name: 'বঙ্গবন্ধু শেখ মুজিব মেডিকেল বিশ্ববিদ্যালয়',
+                medicines: [
+                    { id: 1, name: 'Napa', composition: 'Paracetamol', strength: '500mg', available: true },
+                    { id: 2, name: 'Fexo', composition: 'Fexofenadine', strength: '120mg', available: true }
+                ],
+                userAccess: true
+            },
+            '345': {
+                name: 'ইবনে সিনা হাসপাতাল',
+                medicines: [
+                    { id: 1, name: 'Napa', composition: 'Paracetamol', strength: '500mg', available: false },
+                    { id: 2, name: 'Ceevit', composition: 'Vitamin C', strength: '500mg', available: true }
+                ],
+                userAccess: true
+            },
+            // অন্যান্য হাসপাতালের ডেটা...
+            '456': { name: 'স্যার সলিমুল্লাহ মেডিকেল কলেজ হাসপাতাল', medicines: [], userAccess: true },
+            '567': { name: 'চট্টগ্রাম মেডিকেল কলেজ হাসপাতাল', medicines: [], userAccess: true },
+            '678': { name: 'ময়মনসিংহ মেডিকেল কলেজ হাসপাতাল', medicines: [], userAccess: true },
+            '789': { name: 'রাজশাহী মেডিকেল কলেজ হাসপাতাল', medicines: [], userAccess: true }
+        };
+
+        // DOM Elements
+        const views = document.querySelectorAll('.view');
+        const loginView = document.getElementById('login-view');
+        const adminLoginView = document.getElementById('admin-login-view');
+        const userDashboardView = document.getElementById('user-dashboard-view');
+        const adminPanelView = document.getElementById('admin-panel-view');
+        
+        const loginBtn = document.getElementById('login-btn');
+        const loginCancelBtn = document.getElementById('login-cancel-btn');
+        const adminLoginBtn = document.getElementById('admin-login-btn');
+        const adminCancelBtn = document.getElementById('admin-cancel-btn');
+        const adminLoginLink = document.getElementById('admin-login-link');
+        const userLoginLink = document.getElementById('user-login-link');
+        const logoutBtn = document.getElementById('logout-btn');
+        const adminLogoutBtn = document.getElementById('admin-logout-btn');
+        
+        const searchInput = document.getElementById('search');
+        const searchBtn = document.getElementById('search-btn');
+        
+        const addMedicineBtn = document.getElementById('add-medicine-btn');
+        const addMedicineForm = document.getElementById('add-medicine-form');
+        const saveMedicineBtn = document.getElementById('save-medicine-btn');
+        const cancelMedicineBtn = document.getElementById('cancel-medicine-btn');
+        
+        const userAccessToggle = document.getElementById('user-access-toggle');
+        const accessStatus = document.getElementById('access-status');
+        const accessMessage = document.getElementById('access-message');
+        
+        let currentHospitalCode = '';
+        let isEditing = false;
+        let editingMedicineId = null;
+
+        // ইভেন্ট লিসেনার
+        document.addEventListener('DOMContentLoaded', function() {
+            // লগইন ইভেন্ট
+            loginBtn.addEventListener('click', handleLogin);
+            loginCancelBtn.addEventListener('click', resetLoginForm);
+            
+            // অ্যাডমিন লগইন ইভেন্ট
+            adminLoginBtn.addEventListener('click', handleAdminLogin);
+            adminCancelBtn.addEventListener('click', resetAdminLoginForm);
+            
+            // ভিউ সুইচ ইভেন্ট
+            adminLoginLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                switchView(adminLoginView);
+            });
+            
+            userLoginLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                switchView(loginView);
+            });
+            
+            // লগআউট ইভেন্ট
+            logoutBtn.addEventListener('click', function() {
+                switchView(loginView);
+                resetLoginForm();
+            });
+            
+            adminLogoutBtn.addEventListener('click', function() {
+                switchView(loginView);
+                resetAdminLoginForm();
+            });
+            
+            // সার্চ ইভেন্ট
+            searchBtn.addEventListener('click', searchMedicines);
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    searchMedicines();
+                }
+            });
+            
+            // অ্যাডমিন একশনস
+            addMedicineBtn.addEventListener('click', function() {
+                addMedicineForm.style.display = 'block';
+                isEditing = false;
+                editingMedicineId = null;
+                document.getElementById('medicine-name').value = '';
+                document.getElementById('medicine-composition').value = '';
+                document.getElementById('medicine-strength').value = '';
+                document.getElementById('medicine-status').checked = false;
+            });
+            
+            cancelMedicineBtn.addEventListener('click', function() {
+                addMedicineForm.style.display = 'none';
+            });
+            
+            saveMedicineBtn.addEventListener('click', saveMedicine);
+            
+            // ইউজার পারমিশন টগল
+            userAccessToggle.addEventListener('change', function() {
+                const status = this.checked;
+                accessStatus.textContent = status ? 'অন' : 'অফ';
+                accessMessage.textContent = status ? 
+                    'ইউজাররা সিস্টেম অ্যাক্সেস করতে পারবে' : 
+                    'ইউজাররা সিস্টেম অ্যাক্সেস করতে পারবে না';
+                
+                // ডেটা আপডেট করুন
+                if (hospitalData[currentHospitalCode]) {
+                    hospitalData[currentHospitalCode].userAccess = status;
+                }
+            });
+        });
+
+        // ভিউ পরিবর্তন ফাংশন
+        function switchView(view) {
+            views.forEach(v => v.classList.remove('active'));
+            view.classList.add('active');
+        }
+
+        // লগইন হ্যান্ডলার
+        function handleLogin() {
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const hospitalCode = document.getElementById('hospital-code-login').value;
+            
+            if (!name || !phone || !hospitalCode) {
+                alert('দয়া করে সকল তথ্য প্রদান করুন');
+                return;
+            }
+            
+            if (!hospitalData[hospitalCode]) {
+                alert('অবৈধ হাসপাতাল কোড');
+                return;
+            }
+            
+            if (!hospitalData[hospitalCode].userAccess) {
+                alert('বর্তমানে ইউজার অ্যাক্সেস বন্ধ আছে। অ্যাডমিনের সাথে যোগাযোগ করুন।');
+                return;
+            }
+            
+            currentHospitalCode = hospitalCode;
+            
+            // হাসপাতালের তথ্য আপডেট করুন
+            document.getElementById('current-hospital').textContent = hospitalData[hospitalCode].name;
+            document.getElementById('hospital-code-display').textContent = hospitalCode;
+            
+            // ওষুধের তালিকা লোড করুন
+            loadMedicines();
+            
+            // ড্যাশবোর্ড দেখান
+            switchView(userDashboardView);
+        }
+
+        // অ্যাডমিন লগইন হ্যান্ডলার
+        function handleAdminLogin() {
+            const hospitalCode = document.getElementById('admin-hospital-code').value;
+            const password = document.getElementById('admin-password').value;
+            
+            if (!hospitalCode || !password) {
+                alert('দয়া করে সকল তথ্য প্রদান করুন');
+                return;
+            }
+            
+            if (password !== '5566') {
+                alert('অবৈধ অ্যাডমিন পাসওয়ার্ড');
+                return;
+            }
+            
+            if (!hospitalData[hospitalCode]) {
+                alert('অবৈধ হাসপাতাল কোড');
+                return;
+            }
+            
+            currentHospitalCode = hospitalCode;
+            
+            // হাসপাতালের তথ্য আপডেট করুন
+            document.getElementById('admin-current-hospital').textContent = hospitalData[hospitalCode].name;
+            document.getElementById('admin-hospital-code-display').textContent = hospitalCode;
+            
+            // ইউজার পারমিশন সেট করুন
+            userAccessToggle.checked = hospitalData[hospitalCode].userAccess;
+            accessStatus.textContent = hospitalData[hospitalCode].userAccess ? 'অন' : 'অফ';
+            accessMessage.textContent = hospitalData[hospitalCode].userAccess ? 
+                'ইউজাররা সিস্টেম অ্যাক্সেস করতে পারবে' : 
+                'ইউজাররা সিস্টেম অ্যাক্সেস করতে পারবে না';
+            
+            // ওষুধের তালিকা লোড করুন
+            loadAdminMedicines();
+            
+            // অ্যাডমিন প্যানেল দেখান
+            switchView(adminPanelView);
+        }
+
+        // লগইন ফর্ম রিসেট
+        function resetLoginForm() {
+            document.getElementById('name').value = '';
+            document.getElementById('phone').value = '';
+            document.getElementById('hospital-code-login').value = '';
+        }
+
+        // অ্যাডমিন লগইন ফর্ম রিসেট
+        function resetAdminLoginForm() {
+            document.getElementById('admin-hospital-code').value = '';
+            document.getElementById('admin-password').value = '';
+        }
+
+        // ওষুধ লোড ফাংশন
+        function loadMedicines() {
+            const medicineList = document.getElementById('medicine-list');
+            medicineList.innerHTML = '';
+            
+            if (!hospitalData[currentHospitalCode] || !hospitalData[currentHospitalCode].medicines) {
+                medicineList.innerHTML = '<tr><td colspan="4" style="text-align: center;">কোন ওষুধ পাওয়া যায়নি</td></tr>';
+                return;
+            }
+            
+            hospitalData[currentHospitalCode].medicines.forEach(medicine => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${medicine.name}</td>
+                    <td>${medicine.composition}</td>
+                    <td>${medicine.strength}</td>
+                    <td>
+                        ${medicine.available ? 
+                            '<div class="status-box available" title="স্টক আছে"></div> স্টক আছে' : 
+                            '<div class="status-box not-available" title="স্টক নেই"></div> স্টক নেই'}
+                    </td>
+                `;
+                medicineList.appendChild(row);
+            });
+        }
+
+        // অ্যাডমিনের জন্য ওষুধ লোড ফাংশন
+        function loadAdminMedicines() {
+            const medicineList = document.getElementById('admin-medicine-list');
+            medicineList.innerHTML = '';
+            
+            if (!hospitalData[currentHospitalCode] || !hospitalData[currentHospitalCode].medicines) {
+                medicineList.innerHTML = '<tr><td colspan="5" style="text-align: center;">কোন ওষুধ পাওয়া যায়নি</td></tr>';
+                return;
+            }
+            
+            hospitalData[currentHospitalCode].medicines.forEach(medicine => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${medicine.name}</td>
+                    <td>${medicine.composition}</td>
+                    <td>${medicine.strength}</td>
+                    <td>
+                        ${medicine.available ? 
+                            '<div class="status-box available" title="স্টক আছে"></div> স্টক আছে' : 
+                            '<div class="status-box not-available" title="স্টক নেই"></div> স্টক নেই'}
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="action-btn btn-secondary" onclick="editMedicine(${medicine.id})">এডিট</button>
+                            <button class="action-btn btn-danger" onclick="deleteMedicine(${medicine.id})">ডিলিট</button>
+                        </div>
+                    </td>
+                `;
+                medicineList.appendChild(row);
+            });
+        }
+
+        // ওষুধ সার্চ ফাংশন
+        function searchMedicines() {
+            const searchText = searchInput.value.toLowerCase();
+            const medicineList = document.getElementById('medicine-list');
+            medicineList.innerHTML = '';
+            
+            if (!hospitalData[currentHospitalCode] || !hospitalData[currentHospitalCode].medicines) {
+                medicineList.innerHTML = '<tr><td colspan="4" style="text-align: center;">কোন ওষুধ পাওয়া যায়নি</td></tr>';
+                return;
+            }
+            
+            const filteredMedicines = hospitalData[currentHospitalCode].medicines.filter(medicine => 
+                medicine.name.toLowerCase().includes(searchText) || 
+                medicine.composition.toLowerCase().includes(searchText) ||
+                medicine.strength.toLowerCase().includes(searchText)
+            );
+            
+            if (filteredMedicines.length === 0) {
+                medicineList.innerHTML = '<tr><td colspan="4" style="text-align: center;">কোন ওষুধ পাওয়া যায়নি</td></tr>';
+                return;
+            }
+            
+            filteredMedicines.forEach(medicine => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${medicine.name}</td>
+                    <td>${medicine.composition}</td>
+                    <td>${medicine.strength}</td>
+                    <td>
+                        ${medicine.available ? 
+                            '<div class="status-box available" title="স্টক আছে"></div> স্টক আছে' : 
+                            '<div class="status-box not-available" title="স্টক নেই"></div> স্টক নেই'}
+                    </td>
+                `;
+                medicineList.appendChild(row);
+            });
+        }
+
+        // ওষুধ সেভ ফাংশন
+        function saveMedicine() {
+            const name = document.getElementById('medicine-name').value;
+            const composition = document.getElementById('medicine-composition').value;
+            const strength = document.getElementById('medicine-strength').value;
+            const status = document.getElementById('medicine-status').checked;
+            
+            if (!name || !composition || !strength) {
+                alert('দয়া করে সকল তথ্য প্রদান করুন');
+                return;
+            }
+            
+            if (!isEditing) {
+                // নতুন ওষুধ যোগ করুন
+                const newId = hospitalData[currentHospitalCode].medicines.length > 0 ? 
+                    Math.max(...hospitalData[currentHospitalCode].medicines.map(m => m.id)) + 1 : 1;
+                
+                hospitalData[currentHospitalCode].medicines.push({
+                    id: newId,
+                    name,
+                    composition,
+                    strength,
+                    available: !status
+                });
+            } else {
+                // ওষুধ এডিট করুন
+                const index = hospitalData[currentHospitalCode].medicines.findIndex(m => m.id === editingMedicineId);
+                if (index !== -1) {
+                    hospitalData[currentHospitalCode].medicines[index] = {
+                        id: editingMedicineId,
+                        name,
+                        composition,
+                        strength,
+                        available: !status
+                    };
+                }
+            }
+            
+            // ফর্ম লুকান এবং তালিকা রিফ্রেশ করুন
+            addMedicineForm.style.display = 'none';
+            loadAdminMedicines();
+            
+            alert('ওষুধ সফলভাবে সংরক্ষণ করা হয়েছে');
+        }
+
+        // ওষুধ এডিট ফাংশন
+        function editMedicine(id) {
+            const medicine = hospitalData[currentHospitalCode].medicines.find(m => m.id === id);
+            if (medicine) {
+                document.getElementById('medicine-name').value = medicine.name;
+                document.getElementById('medicine-composition').value = medicine.composition;
+                document.getElementById('medicine-strength').value = medicine.strength;
+                document.getElementById('medicine-status').checked = !medicine.available;
+                
+                addMedicineForm.style.display = 'block';
+                isEditing = true;
+                editingMedicineId = id;
+            }
+        }
+
+        // ওষুধ ডিলিট ফাংশন
+        function deleteMedicine(id) {
+            if (confirm('আপনি কি এই ওষুধ ডিলিট করতে চান?')) {
+                hospitalData[currentHospitalCode].medicines = hospitalData[currentHospitalCode].medicines.filter(m => m.id !== id);
+                loadAdminMedicines();
+                alert('ওষুধ ডিলিট করা হয়েছে');
+            }
+        }
+
+        // প্রারম্ভিক ডেটা লোড
+        window.onload = function() {
+            // কোন প্রারম্ভিক ভিউ দেখানো হবে
+            switchView(loginView);
+        };
+    </script>
+</body>
+</html>
